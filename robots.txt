@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://h6k2zvt48w-source.github.io/sagara-agro/sitemap.xml
