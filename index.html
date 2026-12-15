@@ -34,6 +34,10 @@
   "logo": "https://h6k2zvt48w-source.github.io/sagara-agro/logo-sagara.png",
   "image": "https://h6k2zvt48w-source.github.io/sagara-agro/foto-hero.jfif",
   "telephone": "+62816303131",
+  "contactPoint": [
+    {"@type": "ContactPoint", "telephone": "+62816303131", "contactType": "customer service", "availableLanguage": "Indonesian"},
+    {"@type": "ContactPoint", "telephone": "+6281328119994", "contactType": "customer service", "availableLanguage": "Indonesian"}
+  ],
   "email": "sagronusantara@gmail.com",
   "address": {
     "@type": "PostalAddress",
@@ -295,6 +299,18 @@ nav.open{display:flex}
 .zoom-close{position:absolute;top:18px;right:22px;border:0;background:#ffffff20;color:white;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}
 @media(max-width:520px){.search-wrap{max-width:none}.detail-category-nav{padding:13px}.back-top{right:16px;bottom:76px}}
 
+
+/* Pilihan dua nomor WhatsApp */
+.contact-picker{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:10000}
+.contact-picker.open{display:flex}
+.contact-box{width:min(100%,390px);background:#fff;color:#173b29;border-radius:18px;padding:25px;box-shadow:0 20px 60px rgba(0,0,0,.28);position:relative}
+.contact-box h3{margin:0 35px 8px 0;font-size:22px}
+.contact-box p{margin:0 0 18px;color:#647067;font-size:14px}
+.contact-option{display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid #dce8df;border-radius:12px;margin-top:10px;text-decoration:none;color:#173b29;font-weight:700}
+.contact-option:hover{background:#f0f7f1;border-color:#8db99a}
+.contact-option span{display:block;font-size:13px;color:#647067;font-weight:400;margin-top:3px}
+.contact-close{position:absolute;right:13px;top:10px;border:0;background:transparent;font-size:27px;cursor:pointer;color:#52645a}
+
 </style>
 </head>
 
@@ -314,7 +330,7 @@ SAGARA AGRO <b>NUSANTARA</b>
 <a href="#artikel">Artikel</a>
 <a href="#tentang">Tentang</a>
 </nav>
-<a class="btn headerbtn" href="https://wa.me/62816303131">☏ Hubungi Kami</a>
+<a class="btn headerbtn contact-choice" href="#pilih-kontak">☏ Hubungi Kami</a>
 </header>
 
 <main>
@@ -582,7 +598,7 @@ SAGARA AGRO <b>NUSANTARA</b>
 <h2>Wujudkan Kebun Impian Anda Bersama Sagara Agro</h2>
 <p>Tanyakan stok, ukuran bibit, harga terbaru, dan pengiriman.</p>
 </div>
-<a class="btn light" href="https://wa.me/62816303131">Hubungi Kami Sekarang →</a>
+<a class="btn light contact-choice" href="#pilih-kontak">Hubungi Kami Sekarang →</a>
 </section>
 
 </main>
@@ -620,26 +636,46 @@ SAGARA <b>AGRO</b>
 
 <div>
 <h4>Kontak & Lokasi</h4>
-<p>WhatsApp: +62 816-303-131</p>
+<p>WhatsApp 1: <a href="https://wa.me/62816303131" target="_blank" rel="noopener">+62 816-303-131</a></p>
+<p>WhatsApp 2: <a href="https://wa.me/6281328119994" target="_blank" rel="noopener">+62 813-2811-9994</a></p>
 <p>Email: sagronusantara@gmail.com</p>
 <p>Alamat: Carikan, Ringinanom, Tempuran, Magelang, Jawa Tengah.</p>
 <p>Area Pembibitan: Krasak, Salaman, Magelang.</p>
-<a href="https://wa.me/62816303131">Hubungi Sagara Agro →</a>
+<a class="contact-choice" href="#pilih-kontak">Hubungi Sagara Agro →</a>
 </div>
 </div>
 
 <div class="copy">© <span id="year"></span> Sagara Agro. Seluruh hak cipta dilindungi.</div>
 </footer>
 
+<div class="contact-picker" id="contactPicker" role="dialog" aria-modal="true" aria-labelledby="contactPickerTitle">
+ <div class="contact-box">
+  <button class="contact-close" id="contactPickerClose" aria-label="Tutup">×</button>
+  <h3 id="contactPickerTitle">Hubungi Sagara Agro</h3>
+  <p>Pilih nomor WhatsApp yang ingin Anda hubungi.</p>
+  <a class="contact-option" href="https://wa.me/62816303131" target="_blank" rel="noopener">☏ <div>WhatsApp 1<span>+62 816-303-131</span></div></a>
+  <a class="contact-option" href="https://wa.me/6281328119994" target="_blank" rel="noopener">☏ <div>WhatsApp 2<span>+62 813-2811-9994</span></div></a>
+ </div>
+</div>
 <button class="back-top" id="backTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Perbesar foto produk">
 <button class="zoom-close" id="zoomClose" aria-label="Tutup foto">×</button>
 <img id="zoomImage" src="" alt="Foto produk diperbesar">
 </div>
-<a class="wa" href="https://wa.me/62816303131" aria-label="WhatsApp">☏</a>
+<a class="wa contact-choice" href="#pilih-kontak" aria-label="WhatsApp">☏</a>
 
 <script>
 const nomorWA="62816303131";
+
+// Tampilkan pilihan dua nomor setiap tombol Hubungi/WhatsApp ditekan.
+const contactPicker=document.getElementById('contactPicker');
+function openContactPicker(event){event.preventDefault();contactPicker.classList.add('open');}
+document.querySelectorAll('.contact-choice').forEach(link=>link.addEventListener('click',openContactPicker));
+function closeContactPicker(){contactPicker.classList.remove('open');}
+document.getElementById('contactPickerClose').addEventListener('click',closeContactPicker);
+contactPicker.addEventListener('click',event=>{if(event.target===contactPicker)closeContactPicker();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeContactPicker();});
+
 
 const nav=document.querySelector('#nav');
 const menuButton=document.querySelector('#menubtn');
