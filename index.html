@@ -667,10 +667,28 @@ SAGARA <b>AGRO</b>
 <script>
 const nomorWA="62816303131";
 
-// Tampilkan pilihan dua nomor setiap tombol Hubungi/WhatsApp ditekan.
+// Semua jalur kontak diarahkan ke pemilih dua nomor WhatsApp.
 const contactPicker=document.getElementById('contactPicker');
-function openContactPicker(event){event.preventDefault();contactPicker.classList.add('open');}
-document.querySelectorAll('.contact-choice').forEach(link=>link.addEventListener('click',openContactPicker));
+const contactOptionLinks=contactPicker.querySelectorAll('.contact-option');
+function openContactPicker(event){
+ event.preventDefault();
+ let message='';
+ const sourceLink=event.target.closest('a');
+ if(sourceLink){
+  const originalHref=sourceLink.getAttribute('href')||'';
+  try{message=new URL(originalHref,window.location.href).searchParams.get('text')||'';}catch(error){}
+ }
+ const suffix=message?'?text='+encodeURIComponent(message):'';
+ contactOptionLinks[0].href='https://wa.me/62816303131'+suffix;
+ contactOptionLinks[1].href='https://wa.me/6281328119994'+suffix;
+ contactPicker.classList.add('open');
+}
+// Tangkap semua link WhatsApp, termasuk tombol yang dibuat oleh JavaScript di halaman detail.
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a');
+ if(!link)return;
+ if(link.classList.contains('contact-choice') || /wa\.me\//i.test(link.getAttribute('href')||'')) openContactPicker(event);
+});
 function closeContactPicker(){contactPicker.classList.remove('open');}
 document.getElementById('contactPickerClose').addEventListener('click',closeContactPicker);
 contactPicker.addEventListener('click',event=>{if(event.target===contactPicker)closeContactPicker();});
